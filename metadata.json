@@ -1,0 +1,6 @@
+{
+  "name": "Bundle Builder",
+  "description": "An interactive, premium, fully responsive bundle customizer for cameras, security plans, sensors, and extra protection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

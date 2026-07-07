@@ -1,0 +1,500 @@
+@import url('https://cdn.jsdelivr.net/npm/@qpokychuk/gilroy@1.1.1/index.css');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Gilroy", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Gilroy", "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Premium colors based on Wyze aesthetics */
+  --color-primary: #5031F4;
+  /* Wyze indigo/purple signature */
+  --color-primary-hover: #3E1FE0;
+  --color-accent: #10B981;
+  /* Emerald/Success accent */
+  --color-bg-light: #F4F6FA;
+  /* Light off-white grey */
+  --color-text-dark: #1F2937;
+  /* Warm charcoal black */
+}
+
+/* Base custom resets */
+html,
+body {
+  background-color: #F8FAFC;
+  color: var(--color-text-dark);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Animations and transitions */
+.transition-all-custom {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Responsive Gilroy-SemiBold Title Styles */
+.accordion-title-collapsed {
+  font-family: "Gilroy-SemiBold", "Gilroy", sans-serif;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0px;
+  font-size: 18px;
+  /* Mobile size default */
+}
+
+@media (min-width: 640px) {
+  .accordion-title-collapsed {
+    font-size: 22px;
+    /* Desktop size */
+  }
+}
+
+.accordion-title-expanded {
+  font-family: "Gilroy-SemiBold", "Gilroy", sans-serif;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0px;
+  font-size: 18px;
+  /* Mobile size default */
+}
+
+@media (min-width: 640px) {
+  .accordion-title-expanded {
+    font-size: 28px;
+    /* Desktop size */
+  }
+}
+
+/* Mobile size styles for the preview card (ReviewPanel) */
+.review-panel-title {
+  font-family: "Gilroy-SemiBold", "Gilroy", sans-serif;
+  font-weight: 400;
+  font-size: 22px;
+  /* Mobile size */
+  line-height: 100%;
+  letter-spacing: 0.6px;
+  vertical-align: middle;
+}
+
+@media (min-width: 640px) {
+  .review-panel-title {
+    font-size: 28px;
+    /* Desktop size */
+  }
+}
+
+.review-panel-desc {
+  font-family: "Gilroy-Medium", "Gilroy", sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  /* Mobile size */
+  line-height: 130%;
+  letter-spacing: 0.6px;
+  vertical-align: middle;
+}
+
+@media (min-width: 640px) {
+  .review-panel-desc {
+    font-size: 16px;
+    /* Desktop size */
+  }
+}
+
+.review-product-name {
+  font-family: "Gilroy-Medium", "Gilroy", sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  /* Mobile size */
+  line-height: 16px;
+  letter-spacing: 0.5%;
+}
+
+@media (min-width: 640px) {
+  .review-product-name {
+    font-size: 18px;
+    /* Desktop size */
+    line-height: 16px;
+  }
+}
+
+.review-price-strikethrough {
+  font-family: "Gilroy-SemiBold", "Gilroy", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.005em;
+  /* 0.5% */
+  text-align: right;
+  vertical-align: middle;
+  text-decoration: line-through;
+  color: #6F7882;
+}
+
+@media (min-width: 640px) {
+  .review-price-strikethrough {
+    font-size: 14px;
+  }
+}
+
+.review-price-actual {
+  font-family: "Gilroy-Bold", "Gilroy", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.005em;
+  /* 0.5% */
+  text-align: right;
+  vertical-align: middle;
+  color: #4E2FD2;
+}
+
+@media (min-width: 640px) {
+  .review-price-actual {
+    font-size: 16px;
+  }
+}
+
+.review-image-box {
+  width: 41px;
+  height: 41px;
+  transform: rotate(0deg);
+  opacity: 1;
+  border-radius: 5px;
+}
+
+@media (min-width: 640px) {
+  .review-image-box {
+    width: 54px;
+    height: 54px;
+    border-radius: 10px;
+  }
+}
+
+.app-hero-title {
+  font-family: "Gilroy-Bold", "Gilroy", sans-serif;
+  font-weight: 700;
+  font-size: 31.88px;
+  line-height: 110%;
+  letter-spacing: -0.06px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.step-label-collapsed {
+  font-family: "Gilroy-Regular", "Gilroy", sans-serif;
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 100%;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.step-label-expanded {
+  font-family: "Gilroy-Medium", "Gilroy", sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 100%;
+  letter-spacing: 1.6px;
+  vertical-align: middle;
+  text-transform: uppercase;
+  color: #484848;
+}
+
+.accordion-next-button {
+  background-color: transparent;
+  border-color: #4E2FD2;
+  border-width: 1px;
+  border-radius: 7px;
+  color: #4E2FD2;
+  font-size: 18px;
+}
+
+.quantity-stepper-button-default,
+.quantity-stepper-button-review {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+  transition: all 0.2s ease;
+}
+
+.quantity-stepper-button-default {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+}
+
+.quantity-stepper-button-review {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.quantity-stepper-value-default,
+.quantity-stepper-value-review {
+  font-family: "Gilroy-Medium", "Gilroy", sans-serif;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0;
+  vertical-align: middle;
+}
+
+.quantity-stepper-value-default {
+  font-size: 16px;
+}
+
+.quantity-stepper-value-review {
+  font-size: 18px;
+}
+
+.product-card-desktop,
+.product-card-mobile {
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.product-card-desktop {
+  width: 224.6px;
+  height: 331.1px;
+  border-radius: 10px;
+  padding: 11px;
+  gap: 13px;
+  opacity: 1;
+  transform: rotate(0deg);
+}
+
+.product-card-desktop-selected {
+  border: 2px solid #4E2FD2;
+  box-shadow: 0 4px 14px rgba(78, 47, 210, 0.12);
+}
+
+.product-card-desktop-unselected {
+  border: 2px solid transparent;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.product-card-badge-desktop {
+  top: 11px;
+  left: 11px;
+  z-index: 20;
+  background: #4E2FD2;
+  color: #fff;
+  font-family: "Gilroy", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.product-card-title-desktop {
+  font-family: "Gilroy-SemiBold", "Gilroy", sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 100%;
+  letter-spacing: 0.6px;
+  vertical-align: middle;
+}
+
+.product-card-description-desktop,
+.product-card-description-mobile {
+  letter-spacing: 0.6px;
+  vertical-align: middle;
+}
+
+.product-card-description-desktop {
+  font-family: "Gilroy-Medium", "Gilroy", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 130%;
+}
+
+.product-card-price-old-desktop,
+.product-card-price-old-mobile {
+  font-family: "Gilroy-Regular", "Gilroy", sans-serif;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0.6px;
+  text-align: right;
+  vertical-align: middle;
+  text-decoration: line-through;
+}
+
+.product-card-price-old-desktop {
+  font-size: 16px;
+}
+
+.product-card-price-old-mobile {
+  font-size: 13px;
+}
+
+.product-card-price-current-desktop,
+.product-card-price-current-mobile {
+  letter-spacing: 0.6px;
+  vertical-align: middle;
+}
+
+.product-card-price-current-desktop {
+  font-family: "Gilroy-Regular", "Gilroy", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 100%;
+}
+
+.product-card-price-current-mobile {
+  font-family: "Gilroy-SemiBold", "Gilroy", sans-serif;
+  font-weight: 600;
+  line-height: 100%;
+}
+
+.product-card-mobile {
+  border: 2.5px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 16px;
+  gap: 16px;
+  width: 100%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+.product-card-mobile-selected {
+  border-color: #8E82E3;
+  box-shadow: 0 4px 16px rgba(142, 130, 227, 0.12);
+}
+
+.product-card-badge-mobile {
+  top: -5px;
+  left: -5px;
+  z-index: 20;
+  background: #4E2FD2;
+  color: #fff;
+  font-family: "Gilroy", sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.product-card-title-mobile {
+  font-family: "Gilroy-Medium", "Gilroy", sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 120%;
+  letter-spacing: 0.2px;
+}
+
+.product-card-description-mobile {
+  font-family: "Gilroy-Regular", "Gilroy", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 135%;
+  letter-spacing: 0.1px;
+}
+
+.review-panel-divider {
+  border-top: 1px solid #CED6DE;
+}
+
+.review-section-label {
+  font-family: "Gilroy-Regular", "Gilroy", sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 3%;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.review-shipping-spacer {
+  width: 76px;
+}
+
+@media (min-width: 640px) {
+  .review-shipping-spacer {
+    width: 84px;
+  }
+}
+
+.review-guarantee-circle-text {
+  font-size: 4.8px;
+  letter-spacing: 0.07em;
+}
+
+.review-guarantee-100 {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.review-guarantee-brand {
+  font-size: 8px;
+  letter-spacing: 0.02em;
+}
+
+.review-guarantee-copy {
+  font-size: 5.5px;
+  letter-spacing: 0.04em;
+}
+
+.review-monthly-badge {
+  font-family: "Gilroy-Bold", "Gilroy", sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+}
+
+.review-savings-amount {
+  font-family: "Gilroy-Regular", "Gilroy", sans-serif;
+  font-weight: 400;
+}
+
+.review-total-amount {
+  font-family: "Gilroy-SemiBold", "Gilroy", sans-serif;
+  font-weight: 600;
+}
+
+.review-congrats-text {
+  font-family: "Gilroy-Medium", "Gilroy", sans-serif;
+  font-weight: 500;
+}
+
+.review-checkout-button {
+  font-family: "Gilroy-SemiBold", "Gilroy", sans-serif;
+  font-weight: 500;
+}
+
+.review-save-link {
+  font-family: "Gilroy-Regular", "Gilroy", sans-serif;
+  font-weight: 400;
+}
+
+.variant-label-text {
+  font-family: "Gilroy-Medium", "Gilroy", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 10px;
+  line-height: 100%;
+  letter-spacing: 0.6px;
+  vertical-align: middle;
+}
